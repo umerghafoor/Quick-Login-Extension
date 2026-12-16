@@ -1,0 +1,93 @@
+/* Fixed palette for any site... */
+#pr-quick-login {
+  --pr-muted-fg: #505966;
+  --pr-btn-bg: #d5e2f6;
+  --pr-btn-fg: #0f1f37;
+  --pr-avatar-bg: #0b2650;
+  --pr-avatar-fg: #f7f8fb;
+  --pr-ring: #0b2650;
+  margin-top: 20px;
+  font-family: inherit;
+}
+
+/* ...but on the dashboard, follow its light / dark / navy theme. */
+#pr-quick-login.pr-themed {
+  --pr-muted-fg: var(--muted-foreground, #505966);
+  --pr-btn-bg: var(--secondary, #d5e2f6);
+  --pr-btn-fg: var(--secondary-foreground, #0f1f37);
+  --pr-avatar-bg: var(--primary, #0b2650);
+  --pr-avatar-fg: var(--primary-foreground, #f7f8fb);
+  --pr-ring: var(--ring, #0b2650);
+}
+
+#pr-quick-login[hidden] { display: none; }
+
+#pr-quick-login .pr-title {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pr-muted-fg);
+}
+
+#pr-quick-login .pr-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#pr-quick-login .pr-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px 0 6px;
+  border: 0;
+  border-radius: 9999px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.006em;
+  color: var(--pr-btn-fg);
+  background: var(--pr-btn-bg);
+  cursor: pointer;
+  outline: none;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms;
+}
+
+/* Same hover / press overlay the site's buttons use. */
+#pr-quick-login .pr-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+#pr-quick-login .pr-btn:hover { transform: translateY(-1px); }
+#pr-quick-login .pr-btn:hover::after { opacity: 0.08; }
+#pr-quick-login .pr-btn:active { transform: scale(0.96); }
+#pr-quick-login .pr-btn:active::after { opacity: 0.14; }
+#pr-quick-login .pr-btn:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--pr-ring) 50%, transparent);
+}
+#pr-quick-login .pr-btn:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+#pr-quick-login .pr-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--pr-avatar-fg);
+  background: var(--pr-avatar-bg);
+}
