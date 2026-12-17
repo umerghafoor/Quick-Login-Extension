@@ -1,3 +1,5 @@
+<img src="icons/logo.svg" width="96" alt="Dashboard Password Remember logo">
+
 # Dashboard Password Remember
 
 A small Chrome extension that saves logins and adds one-click **Quick sign in** buttons to login pages. It is always on for `localhost`, and you can turn it on for other sites one at a time.

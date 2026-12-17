@@ -108,7 +108,9 @@ button.delete:hover { background: color-mix(in oklch, var(--destructive) 12%, tr
 [hidden] { display: none !important; }
 
 header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-header h1 { margin: 0; }
+header h1 { margin: 0; white-space: nowrap; }
+header .chip { margin-left: auto; }
+.logo { flex: none; width: 24px; height: 24px; }
 
 .chip {
   max-width: 140px;
@@ -144,4 +146,11 @@ button.link {
   background: transparent;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.disclaimer {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
 }
